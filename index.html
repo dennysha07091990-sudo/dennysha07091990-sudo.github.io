@@ -3,187 +3,270 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Nadaku – Pemutar musik</title>
+<title>Penyelesai Rubik 3x3</title>
+<meta name="claude:search" content="Aplikasi web untuk menyelesaikan kubus Rubik 3x3. Pengguna mewarnai kubus pada jaring 2D atau mengacaknya, lalu mendapat langkah penyelesaian yang bisa diputar langkah demi langkah. Mirip Rubik solver atau Kociemba solver.">
 <style>
-:root{--bg:#eceef1;--pn:#fff;--tx:#15151a;--mu:#6a6a76;--ac:#22c55e;--hv:#eef0f3;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--pn:#121212;--tx:#fff;--mu:#a7a7a7;--hv:#262626}}
-:root[data-theme="dark"]{--bg:#000;--pn:#121212;--tx:#fff;--mu:#a7a7a7;--hv:#262626}
-*{box-sizing:border-box;margin:0}
-html,body{height:100%}
-body{background:var(--bg);color:var(--tx);font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-svg{width:20px;height:20px;fill:currentColor;flex:none}
-i{display:flex;font-style:normal}
-hr{border:0;border-top:1px solid var(--hv);margin:8px 0}
-#app{display:grid;height:100%;gap:8px;padding:8px;grid-template:"s m" 1fr "p p" auto/220px 1fr}
-#sd,#mn,#bar{background:var(--pn);border-radius:10px}
-#sd{grid-area:s;padding:12px;display:flex;flex-direction:column;gap:2px;overflow:auto}
-#mn{grid-area:m;padding:16px 16px 24px;overflow:auto;min-width:0}
-#bar{grid-area:p;padding:10px 14px;display:grid;grid-template-columns:1fr 2fr 1fr;gap:12px;align-items:center}
-.br{font-weight:800;font-size:18px;padding:4px 10px 12px}.br b{color:var(--ac)}
-.cr{color:var(--mu);font-size:12px;padding:12px 10px 0}
-.nv{display:flex;align-items:center;gap:12px;padding:9px 10px;border-radius:8px;color:var(--mu);font-weight:600}
-.nv:hover,.nv.on{color:var(--tx)}.nv.on{background:var(--hv)}
-.pls button{display:flex;align-items:center;gap:10px;width:100%;padding:6px 8px;border-radius:8px;text-align:left}
-.pls button:hover{background:var(--hv)}
-h1{font-size:26px;margin:4px 0 12px}h2{font-size:17px;margin:20px 0 8px}
-.cv{display:block;flex:none;width:40px;height:40px;border-radius:6px;background:var(--hv);overflow:hidden}
-.cv img{width:100%;height:100%;object-fit:cover;display:block}
-.cv.sm{width:30px;height:30px}.cv.big{width:140px;height:140px;border-radius:10px}
-.gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
-.cd{display:flex;flex-direction:column;gap:2px;padding:10px;border-radius:10px;text-align:left}
-.cd:hover{background:var(--hv)}
-.cd .cv{width:100%;height:auto;aspect-ratio:1;margin-bottom:8px;border-radius:8px}
-.mu,.ix,.tt span{color:var(--mu)}
-.tr{display:grid;grid-template-columns:22px 40px 1fr auto 38px;gap:10px;align-items:center;padding:6px 8px;border-radius:8px;cursor:pointer}
-.tr:hover{background:var(--hv)}.tr.on .tt b{color:var(--ac)}
-.ix{text-align:center;font-size:13px}
-.tt{display:flex;flex-direction:column;min-width:0;flex:1}
-.tt b,.tt span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tt span{font-size:12px}
-.ib{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;color:var(--mu)}
-.ib:hover{color:var(--tx)}.ib.on{color:var(--ac)}
-.lk svg{fill:none;stroke:currentColor;stroke-width:2}.lk.on svg{fill:currentColor}
-.fab{width:40px;height:40px;background:var(--tx);color:var(--bg)}.fab:hover{color:var(--bg);transform:scale(1.06)}
-.np{display:flex;align-items:center;gap:10px;min-width:0}
-.ct{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0}
-.bt{display:flex;align-items:center;gap:6px}
-.pr{display:flex;align-items:center;gap:8px;width:100%;color:var(--mu);font-size:11px}.pr input{flex:1;min-width:0}
-.vo{display:flex;align-items:center;gap:8px;justify-content:flex-end;color:var(--mu)}.vo input{width:100px}
-input[type=range]{accent-color:var(--ac);cursor:pointer}
-.q{width:100%;padding:12px 16px;margin-bottom:12px;border-radius:24px;border:2px solid var(--hv);background:var(--hv);color:var(--tx);font:inherit;outline:0}.q:focus{border-color:var(--ac)}
-.hd{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;margin-bottom:16px}
-.pb{margin-top:10px;padding:10px 26px;border-radius:24px;background:var(--ac);color:#000;font-weight:700}
-.em{color:var(--mu);padding:12px 8px}
-button:focus-visible,input:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
-@media(max-width:720px){
-#app{grid-template:"m" 1fr "p" auto "s" auto/1fr;gap:6px;padding:6px}
-#sd{flex-direction:row;justify-content:space-around;padding:2px}
-#sd .br,#sd hr,#sd .pls{display:none}
-.nv{flex-direction:column;align-items:center;gap:1px;font-size:11px;padding:4px 14px}
-#bar{grid-template-columns:1fr;gap:4px;padding:8px 12px}
-.vo{display:none}
-.tr{grid-template-columns:22px 40px 1fr auto 34px;gap:8px}
-}
+:root{--bg:#f6f5f2;--fg:#1c1b19;--mut:#6b6963;--card:#fff;--bd:#d9d6cf;--ac:#2f6fed;--acfg:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161615;--fg:#eeece6;--mut:#a09d95;--card:#222220;--bd:#3a3935;--ac:#6c9bff;--acfg:#111}}
+:root[data-theme="dark"]{--bg:#161615;--fg:#eeece6;--mut:#a09d95;--card:#222220;--bd:#3a3935;--ac:#6c9bff;--acfg:#111}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:520px;margin:0 auto;padding:16px}
+h1{font-size:1.35rem;margin:0 0 2px}
+p.s{color:var(--mut);margin:0 0 14px;font-size:.9rem}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:12px}
+#net{--s:min(7.2vw,31px);display:grid;grid-template-columns:repeat(12,var(--s));grid-template-rows:repeat(9,var(--s));gap:2px;justify-content:center}
+.f{width:100%;height:100%;border:1px solid rgba(0,0,0,.45);border-radius:4px;padding:0}
+.f.c{opacity:.95;border-width:2px}
+#pal{display:flex;gap:10px;justify-content:center;margin-top:12px}
+#pal button{width:36px;height:36px;border-radius:50%;border:2px solid var(--bd);padding:0}
+#pal button.on{outline:3px solid var(--ac);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+button.b{flex:1;min-width:84px;padding:11px 12px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--fg);font:inherit;font-weight:600}
+button.b.p{background:var(--ac);color:var(--acfg);border-color:var(--ac)}
+button.b:disabled{opacity:.45}
+#st{min-height:1.4em;margin:10px 0 0;font-size:.92rem}
+#st.err{color:#d33}
+#mv{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.m{padding:4px 9px;border-radius:8px;border:1px solid var(--bd);font:600 .95rem ui-monospace,Menlo,monospace}
+.m.on{background:var(--ac);color:var(--acfg);border-color:var(--ac)}
+.m.dn{opacity:.5}
+.ex{margin:10px 0;padding:10px 12px;border-radius:10px;background:var(--bg);border:1px solid var(--bd);font-size:.92rem}.ex div+div{margin-top:8px}
+#v canvas{display:block;width:100%;touch-action:none;border-radius:10px}
+small{color:var(--mut);display:block;margin-top:8px;font-size:.8rem}
 </style>
-
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#000000">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Nadaku">
-<link rel="icon" href="icons/icon-192.png" type="image/png">
-<link rel="apple-touch-icon" href="icons/icon-192.png">
-
 </head>
 <body>
-<div id=app>
-<nav id=sd>
-<div class=br><b>●</b> Nadaku</div>
-<button class="nv on" data-a=go data-v=home><i data-i=hm></i><span>Beranda</span></button>
-<button class=nv data-a=go data-v=search><i data-i=se></i><span>Cari</span></button>
-<button class=nv data-a=go data-v=lib><i data-i=lb></i><span>Koleksi</span></button>
-<button class=nv data-a=th><i data-i=th></i><span>Tema</span></button>
-<hr><div class=pls id=pls></div>
-</nav>
-<main id=mn></main>
-<footer id=bar>
-<div class=np><i class=cv id=cv0></i><div class=tt><b id=tn></b><span id=ta></span></div><button class="ib lk" id=lk0 data-a=like data-v="" data-i=hr aria-label="Sukai"></button></div>
-<div class=ct>
-<div class=bt>
-<button class=ib id=sh data-a=sh data-i=sh aria-label="Acak"></button>
-<button class=ib data-a=pv data-i=pv aria-label="Sebelumnya"></button>
-<button class="ib fab" id=pp data-a=pp aria-label="Putar atau jeda"></button>
-<button class=ib data-a=nx data-i=nx aria-label="Berikutnya"></button>
-<button class=ib id=rp data-a=rp data-i=rp aria-label="Ulangi lagu"></button>
+<main>
+<h1>Penyelesai Rubik 3x3</h1>
+<p class="s">Warnai kubus sesuai kondisi aslinya (atau tekan Acak), lalu tekan Selesaikan.</p>
+
+<div class="card" style="padding:8px">
+  <div id="v"></div>
+  <div class="row" id="ctl" style="margin-top:8px" hidden>
+    <button class="b" id="pv">◀ Mundur</button>
+    <button class="b" id="pl">▶ Putar</button>
+    <button class="b p" id="nx">Maju ▶</button>
+  </div>
+  <small style="text-align:center">Geser untuk memutar kubus. Ketuk stiker untuk mewarnai. Panah merah muda menunjukkan sisi yang akan diputar dan arahnya.</small>
 </div>
-<div class=pr><span id=cu>0:00</span><input type=range id=sk min=0 max=1000 value=0 aria-label="Posisi lagu"><span id=du>0:00</span></div>
+
+<div class="row" style="margin-bottom:12px">
+  <button class="b" id="rnd">Acak</button>
+  <button class="b" id="rst">Reset</button>
+  <button class="b p" id="slv" disabled>Selesaikan</button>
 </div>
-<div class=vo><i data-i=vo></i><input type=range id=vl min=0 max=100 value=80 aria-label="Volume"></div>
-</footer>
+<div id="st">Menyiapkan solver…</div>
+
+<div class="card" id="sol" hidden>
+  <div id="cnt" style="font-weight:600"></div>
+  <div id="mv"></div>
+  <div class="ex" id="ex"></div>
+  <small>Huruf = sisi yang diputar (U atas, D bawah, L kiri, R kanan, F depan, B belakang). Tanpa tanda = 90° searah jarum jam, ' = berlawanan arah, 2 = 180°. Kubus di atas ikut berubah di setiap langkah.</small>
 </div>
+
+<div class="card">
+  <div id="net"></div>
+  <div id="pal"></div>
+  <small>Atau warnai lewat jaring ini: pilih warna, lalu ketuk kotak. Kotak tengah tidak bisa diubah. Pegang kubus dengan tengah putih di atas dan hijau di depan.</small>
+</div>
+</main>
+
+<script src="three.min.js"></script>
+<script src="cube.js"></script>
+<script src="solve.js"></script>
 <script>
-// Pengaturan. KEY opsional: isi Bearer token Audius jika butuh batas permintaan lebih tinggi.
-const API='https://api.audius.co/v1',APP='Nadaku',KEY='';
-const I={hm:'M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z',se:'M15.5 14h-.79l-.28-.27A6.47 6.47 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z',lb:'M4 6h16v2H4zm0 5h16v2H4zm0 5h10v2H4z',th:'M12 3a9 9 0 000 18V3z',pl:'M8 5v14l11-7z',pa:'M6 5h4v14H6zm8 0h4v14h-4z',nx:'M6 6l8.5 6L6 18zm10 0h2v12h-2z',pv:'M18 6l-8.5 6 8.5 6zM6 6h2v12H6z',hr:'M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z',sh:'M10.59 9.17L5.41 4 4 5.41l5.17 5.17 1.42-1.41zM14.5 4l2.04 2.04L4 18.59 5.41 20 17.96 7.46 20 9.5V4h-5.5zm.33 9.41l-1.41 1.41 3.13 3.13L14.5 20H20v-5.5l-2.04 2.04-3.13-3.13z',rp:'M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z',vo:'M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0014 7.97v8.05c1.48-.73 2.5-2.25 2.5-4.02z'};
-const ic=n=>`<svg viewBox="0 0 24 24"><path d="${I[n]}"/></svg>`;
-const G=[['Elektronik','Electronic'],['Hip-hop','Hip-Hop/Rap'],['Pop','Pop'],['Rock','Rock'],['Ambient','Ambient'],['Jazz','Jazz']];
-const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fm=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
-const hue=s=>[...String(s)].reduce((a,c)=>a+c.charCodeAt(0),0)*37%360;
-const gr=h=>`background:linear-gradient(135deg,hsl(${h} 70% 55%),hsl(${(h+50)%360} 70% 30%))`;
-const img=t=>t.img?`<img src="${esc(t.img)}" alt="" loading=lazy onerror="this.remove()">`:'';
+var COL={U:'#ffffff',R:'#e53935',F:'#43a047',D:'#fdd835',L:'#fb8c00',B:'#1e88e5'};
+var ORDER='URFDLB', SOLVED=ORDER.split('').map(function(c){return c.repeat(9)}).join('');
+var POS={U:[3,0],L:[0,3],F:[3,3],R:[6,3],B:[9,3],D:[3,6]};
+var state=SOLVED, brush='U', moves=[], start='', idx=0, timer=null, ready=false;
+var $=function(i){return document.getElementById(i)};
 
-const M=new Map(),au=new Audio();
-let liked,cur=null,q=[],playing=false,shuf=false,rep=false,fails=0,rt=0,view={v:'home'};
-try{liked=new Map(JSON.parse(localStorage.getItem('nadaku-liked')||'[]').map(t=>[t.id,t]))}catch(e){liked=new Map()}
-const save=()=>{try{localStorage.setItem('nadaku-liked',JSON.stringify([...liked.values()]))}catch(e){}};
-
-async function api(path,p={}){const u=new URL(API+path);u.searchParams.set('app_name',APP);for(const k in p)u.searchParams.set(k,p[k]);const r=await fetch(u,{headers:KEY?{Authorization:'Bearer '+KEY}:{}});if(!r.ok)throw new Error(r.status);return (await r.json()).data}
-const norm=x=>({id:x.id,t:x.title,a:(x.user&&x.user.name)||'Tanpa nama',d:x.duration||0,img:(x.artwork&&(x.artwork['480x480']||x.artwork['150x150']))||'',ok:x.is_streamable!==false&&!(x.access&&x.access.stream===false)});
-async function tracks(path,p){const ts=(await api(path,p)).map(norm).filter(t=>t.ok&&t.id);ts.forEach(t=>M.set(t.id,t));return ts}
-
-const row=(t,i)=>`<div class="tr${cur&&cur.id===t.id?' on':''}" data-a=play data-v="${esc(t.id)}"><span class=ix>${i+1}</span><i class=cv style="${gr(hue(t.id))}">${img(t)}</i><div class=tt><b>${esc(t.t)}</b><span>${esc(t.a)}</span></div><button class="ib lk${liked.has(t.id)?' on':''}" data-a=like data-v="${esc(t.id)}" aria-label="Sukai">${ic('hr')}</button><span class=mu>${fm(t.d)}</span></div>`;
-const list=ts=>ts.map(row).join('')||'<p class=em>Tidak ada lagu.</p>';
-
-function tk(){const d=(isFinite(au.duration)&&au.duration)||(cur&&cur.d)||0;cu.textContent=fm(au.currentTime||0);if(d)sk.value=au.currentTime/d*1000}
-function ui(){const t=cur;tn.textContent=t?t.t:'Belum ada lagu';ta.textContent=t?t.a:'Ketuk lagu untuk memutar';
-if(cv0.dataset.id!==(t?t.id:'')){cv0.dataset.id=t?t.id:'';cv0.style.cssText=t?gr(hue(t.id)):'';cv0.innerHTML=t?img(t):'';
-if(t&&'mediaSession' in navigator)navigator.mediaSession.metadata=new MediaMetadata({title:t.t,artist:t.a,artwork:t.img?[{src:t.img}]:[]})}
-pp.innerHTML=ic(playing?'pa':'pl');lk0.dataset.v=t?t.id:'';lk0.classList.toggle('on',!!t&&liked.has(t.id));du.textContent=fm(t?t.d:0);sh.classList.toggle('on',shuf);rp.classList.toggle('on',rep);tk()}
-const hl=()=>document.querySelectorAll('.tr').forEach(r=>r.classList.toggle('on',!!cur&&r.dataset.v===cur.id));
-function play(id,ids){const t=M.get(id);if(!t)return;if(ids)q=ids;cur=t;au.src=`${API}/tracks/${encodeURIComponent(id)}/stream?app_name=${APP}`;au.play().catch(()=>{});ui();hl()}
-function tg(){if(!cur){const ids=view.ids||[];if(ids.length)play(ids[0],ids);return}au.paused?au.play().catch(()=>{}):au.pause()}
-function nx(d=1){if(!cur||!q.length)return;const i=q.indexOf(cur.id);play(shuf&&q.length>1?q.filter(x=>x!==cur.id)[Math.floor(Math.random()*(q.length-1))]:q[(i+d+q.length)%q.length])}
-function pv(){if(au.currentTime>3)au.currentTime=0;else nx(-1)}
-function lk(id){const t=M.get(id);if(!t)return;liked.has(id)?liked.delete(id):liked.set(id,t);save();document.querySelectorAll('[data-a=like]').forEach(x=>x.classList.toggle('on',liked.has(x.dataset.v)));if(view.v==='lib')render();ui()}
-
-au.onplay=()=>{playing=true;ui()};
-au.onpause=()=>{playing=false;ui()};
-au.onplaying=()=>{fails=0};
-au.ontimeupdate=tk;
-au.onended=()=>{if(rep){au.currentTime=0;au.play().catch(()=>{})}else nx()};
-au.onerror=()=>{if(!cur)return;if(++fails<3)nx();else{playing=false;ui();ta.textContent='Gagal memutar. Periksa koneksi internet.'}};
-if('mediaSession' in navigator)[['play',tg],['pause',tg],['nexttrack',()=>nx()],['previoustrack',pv]].forEach(([a,f])=>{try{navigator.mediaSession.setActionHandler(a,f)}catch(e){}});
-
-async function render(){const v=view.v,k=++rt;mn.scrollTop=0;view.ids=[];
-document.querySelectorAll('.nv').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
-const load=async f=>{mn.innerHTML='<p class=em>Memuat…</p>';try{const r=await f();if(k!==rt)return;view.ids=r.ids;mn.innerHTML=r.h}catch(e){if(k===rt)mn.innerHTML='<p class=em>Tidak bisa terhubung ke Audius. Periksa koneksi, lalu coba lagi.</p><button class=pb data-a=rt>Coba lagi</button>'}};
-if(v==='home')await load(async()=>{const ts=await tracks('/tracks/trending',{limit:25}),g=new Date().getHours();return{ids:ts.map(t=>t.id),h:`<h1>${g<11?'Selamat pagi':g<15?'Selamat siang':g<18?'Selamat sore':'Selamat malam'}</h1><span class=mu>Musik dari Audius</span><h2>Jelajahi genre</h2><div class=gr>${G.map((x,n)=>`<button class=cd data-a=gn data-v=${n}><i class=cv style="${gr(n*60+20)}"></i><b>${x[0]}</b></button>`).join('')}</div><h2>Sedang tren</h2>${list(ts)}`}});
-else if(v==='gn')await load(async()=>{const n=view.n,ts=await tracks('/tracks/trending',{genre:G[n][1],limit:25});return{ids:ts.map(t=>t.id),h:`<div class=hd><i class="cv big" style="${gr(n*60+20)}"></i><div><span class=mu>Genre</span><h1>${G[n][0]}</h1><span class=mu>Lagu yang sedang tren</span><br><button class=pb data-a=playall>Putar</button></div></div>${list(ts)}`}});
-else if(v==='search'){mn.innerHTML='<h1>Cari</h1><input class=q id=qs placeholder="Judul lagu atau artis" autocomplete=off><div id=rs><p class=em>Ketik untuk mencari lagu di Audius.</p></div>';
-const inp=qs,out=rs;let tm;inp.oninput=()=>{clearTimeout(tm);tm=setTimeout(async()=>{const s=inp.value.trim();if(!s){out.innerHTML='<p class=em>Ketik untuk mencari lagu di Audius.</p>';return}out.innerHTML='<p class=em>Mencari…</p>';try{const ts=await tracks('/tracks/search',{query:s,limit:25});if(inp.value.trim()!==s)return;if(view.v==='search')view.ids=ts.map(t=>t.id);out.innerHTML=list(ts)}catch(e){out.innerHTML='<p class=em>Pencarian gagal. Coba lagi.</p>'}},400)}}
-else{const L=[...liked.values()];L.forEach(t=>M.set(t.id,t));view.ids=L.map(t=>t.id);mn.innerHTML=`<h1>Koleksimu</h1><h2>Lagu yang disukai</h2>${L.length?list(L):'<p class=em>Belum ada lagu. Ketuk ikon hati di lagu mana saja untuk menyimpannya di sini.</p>'}`}}
-
-document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,v=b.dataset.v;
-if(a==='go'){view={v};render()}
-else if(a==='gn'){view={v:'gn',n:+v};render()}
-else if(a==='rt')render();
-else if(a==='play')play(v,view.ids)
-else if(a==='playall'){const ids=view.ids||[];if(ids.length)play(ids[0],ids)}
-else if(a==='like'){if(v)lk(v)}
-else if(a==='pp')tg();
-else if(a==='nx')nx();
-else if(a==='pv')pv();
-else if(a==='sh'){shuf=!shuf;ui()}
-else if(a==='rp'){rep=!rep;ui()}
-else if(a==='th'){const r=document.documentElement,d=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;r.dataset.theme=d?'light':'dark'}
-});
-sk.oninput=()=>{const d=(isFinite(au.duration)&&au.duration)||(cur&&cur.d)||0;if(cur&&d)au.currentTime=sk.value/1000*d};
-vl.oninput=()=>{au.volume=vl.value/100};
-document.querySelectorAll('[data-i]').forEach(b=>b.innerHTML=ic(b.dataset.i));
-pls.innerHTML=G.map((x,n)=>`<button data-a=gn data-v=${n}><i class="cv sm" style="${gr(n*60+20)}"></i><span>${x[0]}</span></button>`).join('')+'<p class=cr>Musik dari Audius</p>';
-au.volume=.8;render();ui();
-</script>
-
-<script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./service-worker.js")
-      .catch(err => console.warn("Service worker gagal didaftarkan:", err));
+function draw(){
+  var net=$('net'); net.innerHTML='';
+  for(var fi=0;fi<6;fi++){
+    var face=ORDER[fi];
+    for(var k=0;k<9;k++){
+      var i=fi*9+k, b=document.createElement('button');
+      b.className='f'+(k==4?' c':'');
+      b.style.background=COL[state[i]];
+      b.style.gridColumn=POS[face][0]+(k%3)+1;
+      b.style.gridRow=POS[face][1]+Math.floor(k/3)+1;
+      b.setAttribute('aria-label',face+(k+1));
+      if(k!=4)(function(i){b.onclick=function(){paint(i)}})(i);
+      net.appendChild(b);
+    }
+  }
+  if(window.sync3)sync3();
+}
+function pal(){
+  var p=$('pal'); p.innerHTML='';
+  ORDER.split('').forEach(function(c){
+    var b=document.createElement('button'); b.style.background=COL[c];
+    b.className=c==brush?'on':''; b.setAttribute('aria-label','Warna '+c);
+    b.onclick=function(){brush=c;pal()}; p.appendChild(b);
   });
 }
-</script>
+function status(t,err){var s=$('st');s.textContent=t;s.className=err?'err':''}
+function paint(i){state=state.slice(0,i)+brush+state.slice(i+1);hideSol();draw()}
+function hideSol(){stop();arrow3(null);$('sol').hidden=true;$('ctl').hidden=true;moves=[]}
+function stop(){if(timer){clearInterval(timer);timer=null;$('pl').textContent='▶ Putar'}}
 
+function valid(){
+  for(var c of ORDER){var n=state.split(c).length-1;if(n!=9)return 'Warna '+c+' berjumlah '+n+', seharusnya 9.'}
+  return '';
+}
+function solve(){
+  stop(); var v=valid(); if(v){status(v,1);return}
+  try{
+    var c=Cube.fromString(state), s=c.solve();
+    if(typeof s!=='string')throw 0;
+    start=state; moves=s.trim()?s.trim().split(/\s+/):[]; idx=0;
+    status(moves.length?'Solusi ditemukan.':'Kubus sudah selesai.');
+    showSol();
+  }catch(e){status('Susunan warna tidak valid (mustahil terjadi pada kubus asli). Periksa kembali warnanya.',1)}
+}
+function at(n){var c=Cube.fromString(start);if(n)c.move(moves.slice(0,n).join(' '));return c.asString()}
+function showSol(){
+  $('sol').hidden=false;$('ctl').hidden=false;
+  $('cnt').textContent='Langkah '+idx+' dari '+moves.length;
+  var mv=$('mv'); mv.innerHTML='';
+  moves.forEach(function(m,i){
+    var s=document.createElement('span');
+    s.className='m'+(i==idx?' on':(i<idx?' dn':'')); s.textContent=m; mv.appendChild(s);
+  });
+  $('pv').disabled=idx==0; $('nx').disabled=idx==moves.length;
+  $('ex').innerHTML=exp();
+  arrow3(idx<moves.length?moves[idx]:null);
+  state=at(idx); draw();
+}
+var FN={U:['atas','putih'],D:['bawah','kuning'],F:['depan','hijau'],B:['belakang','biru'],L:['kiri','oranye'],R:['kanan','merah']};
+var HT={R:['Kolom kanan di sisi depan naik ke atas.','Kolom kanan di sisi depan turun ke bawah.'],L:['Kolom kiri di sisi depan turun ke bawah.','Kolom kiri di sisi depan naik ke atas.'],U:['Baris atas bergeser ke kiri.','Baris atas bergeser ke kanan.'],D:['Baris bawah bergeser ke kanan.','Baris bawah bergeser ke kiri.'],F:['Tepi atas ikut bergeser ke kanan.','Tepi atas ikut bergeser ke kiri.'],B:['Tepi atas ikut bergeser ke kiri.','Tepi atas ikut bergeser ke kanan.']};
+function explain(m){
+  var f=m[0], n=FN[f], pr=m[1]=="'", t='Putar sisi '+n[0]+' (tengah '+n[1]+') ';
+  if(m[1]=='2')return t+'sebesar 180° (dua kali putaran 90°, arah bebas).';
+  return t+'90° '+(pr?'berlawanan':'searah')+' jarum jam, dilihat langsung dari sisi itu. '+HT[f][pr?1:0];
+}
+function exp(){
+  var h='';
+  if(idx>0)h+='<div>Dilakukan: <b>'+moves[idx-1]+'</b> — '+explain(moves[idx-1])+'</div>';
+  h+=idx<moves.length?'<div><b>Berikutnya: '+moves[idx]+'</b> — '+explain(moves[idx])+'</div>':'<div><b>Selesai!</b> Semua sisi sudah satu warna.</div>';
+  return h;
+}
+function inv(m){return m[1]=='2'?m:(m.length==1?m+"'":m[0])}
+function step(d){
+  var n=idx+d; if(busy||n<0||n>moves.length)return;
+  busy=true;
+  spin(d>0?moves[idx]:inv(moves[n]),function(){busy=false;idx=n;showSol();if(idx==moves.length)stop()});
+}
+$('nx').onclick=function(){stop();step(1)};
+$('pv').onclick=function(){stop();step(-1)};
+$('pl').onclick=function(){
+  if(timer){stop();return}
+  if(idx==moves.length){idx=0;showSol()}
+  $('pl').textContent='❚❚ Jeda';
+  timer=setInterval(function(){step(1)},1000);
+};
+$('slv').onclick=solve;
+$('rst').onclick=function(){hideSol();state=SOLVED;status('');draw()};
+$('rnd').onclick=function(){
+  if(!ready){status('Solver masih disiapkan…');return}
+  hideSol();state=Cube.random().asString();status('Kubus diacak. Tekan Selesaikan.');draw();
+};
+var busy=false, scene, cam, rend, root, cg, stk=[], cubies={};
+function fpos(f,k){var r=Math.floor(k/3),c=k%3;
+  return f==0?[c-1,1,r-1]:f==1?[1,1-r,1-c]:f==2?[c-1,1-r,1]:f==3?[c-1,-1,1-r]:f==4?[-1,1-r,c-1]:[1-c,1-r,-1]}
+function init3(){
+  var T=THREE, el=$('v');
+  scene=new T.Scene(); cam=new T.PerspectiveCamera(40,1,.1,100); cam.position.set(0,0,11);
+  rend=new T.WebGLRenderer({antialias:true,alpha:true});
+  rend.setPixelRatio(Math.min(window.devicePixelRatio||1,2)); el.appendChild(rend.domElement);
+  root=new T.Group(); cg=new T.Group(); root.add(cg); scene.add(root);
+  root.rotation.set(.55,-.6,0);
+  var NR=[[0,1,0],[1,0,0],[0,0,1],[0,-1,0],[-1,0,0],[0,0,-1]];
+  var RT=[[-Math.PI/2,0],[0,Math.PI/2],[0,0],[Math.PI/2,0],[0,-Math.PI/2],[0,Math.PI]];
+  var box=new T.BoxGeometry(.96,.96,.96), bm=new T.MeshBasicMaterial({color:0x151515}), pg=new T.PlaneGeometry(.84,.84);
+  for(var f=0;f<6;f++)for(var k=0;k<9;k++){
+    var p=fpos(f,k), key=p.join(','), c=cubies[key];
+    if(!c){c=new T.Mesh(box,bm);c.position.set(p[0],p[1],p[2]);c.userData.p={x:p[0],y:p[1],z:p[2]};cubies[key]=c;cg.add(c)}
+    var s=new T.Mesh(pg,new T.MeshBasicMaterial({color:0xffffff}));
+    s.position.set(NR[f][0]*.485,NR[f][1]*.485,NR[f][2]*.485);
+    s.rotation.set(RT[f][0],RT[f][1],0); s.userData.i=f*9+k; c.add(s); stk[f*9+k]=s;
+  }
+  function rs(){var w=el.clientWidth||320,h=Math.min(w*.85,340);rend.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()}
+  rs(); window.addEventListener('resize',rs);
+  var d=null, mv=false, rc=new T.Raycaster(), cv=rend.domElement;
+  cv.addEventListener('pointerdown',function(e){tgt=null;d={x:e.clientX,y:e.clientY};mv=false;cv.setPointerCapture(e.pointerId)});
+  cv.addEventListener('pointermove',function(e){
+    if(!d)return; var dx=e.clientX-d.x, dy=e.clientY-d.y;
+    if(Math.abs(dx)+Math.abs(dy)>3)mv=true;
+    root.rotation.y+=dx*.01; root.rotation.x=Math.max(-1.4,Math.min(1.4,root.rotation.x+dy*.01));
+    d={x:e.clientX,y:e.clientY};
+  });
+  cv.addEventListener('pointerup',function(e){
+    var was=d; d=null; if(mv||!was||busy)return;
+    var r=cv.getBoundingClientRect();
+    rc.setFromCamera({x:(e.clientX-r.left)/r.width*2-1,y:-((e.clientY-r.top)/r.height*2-1)},cam);
+    var h=rc.intersectObjects(stk,false)[0];
+    if(h&&h.object.userData.i%9!=4)paint(h.object.userData.i);
+  });
+  (function loop(){requestAnimationFrame(loop);viewStep();rend.render(scene,cam)})();
+}
+var NRM=[[0,1,0],[1,0,0],[0,0,1],[0,-1,0],[-1,0,0],[0,0,-1]], RTM=[[-Math.PI/2,0],[0,Math.PI/2],[0,0],[Math.PI/2,0],[0,-Math.PI/2],[0,Math.PI]];
+var arw=null, tgt=null, VW={U:[.8,null],D:[-.8,null],F:[.55,-.6],R:[.55,-.6],L:[.55,.6],B:[.55,Math.PI-.6]};
+function viewStep(){
+  if(!tgt)return;
+  var p=Math.min((performance.now()-tgt.t)/500,1), e=p*p*(3-2*p);
+  root.rotation.x=tgt.x0+(tgt.x-tgt.x0)*e; root.rotation.y=tgt.y0+(tgt.y-tgt.y0)*e;
+  if(p>=1)tgt=null;
+}
+function arrow3(m){
+  if(!stk.length)return;
+  if(arw){cg.remove(arw);arw=null}
+  if(!m)return;
+  var T=THREE, fi=ORDER.indexOf(m[0]), pr=m.charAt(1)==String.fromCharCode(39), two=m.charAt(1)=='2';
+  var g=new T.Group(), mat=new T.MeshBasicMaterial({color:0xff2d95}), N=40, SP=230*Math.PI/180, sg=pr?1:-1, R=1.15, pts=[];
+  for(var i=0;i<=N;i++){var a=Math.PI/2-sg*SP/2+sg*SP*i/N;pts.push(new T.Vector3(R*Math.cos(a),R*Math.sin(a),0))}
+  g.add(new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts),48,.07,8,false),mat));
+  [N].concat(two?[Math.round(N/2)]:[]).forEach(function(k){
+    var t=pts[k].clone().sub(pts[k-1]).normalize(), c=new T.Mesh(new T.ConeGeometry(.2,.45,16),mat);
+    c.position.copy(pts[k]).addScaledVector(t,.12); c.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),t); g.add(c);
+  });
+  g.position.set(NRM[fi][0]*1.75,NRM[fi][1]*1.75,NRM[fi][2]*1.75); g.rotation.set(RTM[fi][0],RTM[fi][1],0);
+  cg.add(g); arw=g;
+  var nv=new T.Vector3(NRM[fi][0],NRM[fi][1],NRM[fi][2]).applyEuler(root.rotation);
+  if(nv.z<.35){
+    var v=VW[m[0]], dy=v[1]===null?0:v[1]-root.rotation.y; dy=Math.atan2(Math.sin(dy),Math.cos(dy));
+    tgt={t:performance.now(),x0:root.rotation.x,y0:root.rotation.y,x:v[0],y:root.rotation.y+dy};
+  }
+}
+function sync3(){if(stk.length)for(var i=0;i<54;i++)stk[i].material.color.set(COL[state[i]])}
+function spin(m,cb){
+  if(!stk.length){cb();return}
+  arrow3(null);var f=m[0], n=m[1]=='2'?2:1, q=m[1]=="'"?-1:1;
+  var ax={U:'y',D:'y',R:'x',L:'x',F:'z',B:'z'}[f], v={U:1,D:-1,R:1,L:-1,F:1,B:-1}[f];
+  var seg=({U:-1,D:1,R:-1,L:1,F:-1,B:1}[f])*q*Math.PI/2;
+  var pv=new THREE.Group(), L=[]; cg.add(pv);
+  for(var k in cubies){var c=cubies[k];if(c.userData.p[ax]==v){pv.add(c);L.push(c)}}
+  var t0=performance.now(), dur=380, gap=140, T=n*dur+(n-1)*gap;
+  (function fr(t){
+    var el=Math.min(t-t0,T), ang=0;
+    for(var i=0;i<n;i++){var p=Math.max(0,Math.min((el-i*(dur+gap))/dur,1));ang+=seg*(p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2)}
+    pv.rotation[ax]=ang;
+    if(el<T){requestAnimationFrame(fr);return}
+    L.forEach(function(c){cg.add(c)}); cg.remove(pv); cb();
+  })(t0);
+}
+if(window.THREE){try{init3()}catch(e){}}
+draw();pal();
+window.addEventListener('load',function(){
+  setTimeout(function(){
+    try{Cube.initSolver();ready=true;$('slv').disabled=false;status('Siap.')}
+    catch(e){status('Solver gagal dimuat. Periksa koneksi internet lalu muat ulang.',1)}
+  },60);
+});
+</script>
 </body>
 </html>
